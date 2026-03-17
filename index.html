@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DieKey - Never Lose Your Dice</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f0f0f;
+  color: white;
+}
+
+
+header {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 40px;
+}
+
+
+.logo {
+  font-weight: bold;
+  font-size: 20px;
+}
+
+
+.btn {
+  background: #ffffff;
+  color: black;
+  padding: 12px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+
+.hero {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+
+.hero h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+
+.hero p {
+  color: #ccc;
+  max-width: 500px;
+  margin: auto;
+}
+
+
+.section {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+
+.card {
+  background: #1a1a1a;
+  padding: 20px;
+  border-radius: 10px;
+  width: 250px;
+}
+
+
+input, textarea {
+  width: 90%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 5px;
+  border: none;
+}
+
+
+footer {
+  text-align: center;
+  padding: 40px;
+  color: #aaa;
+}
+</style>
+</head>
+
+
+<body>
+
+
+<header>
+  <div class="logo">DieKey</div>
+  <a href="#preorder" class="btn">Preorder</a>
+</header>
+
+
+<section class="hero">
+  <h1>Never Lose Your Dice Again</h1>
+  <p>A compact keychain that holds two dice — built for beer die, tailgates, and college life.</p>
+  <br>
+  <a href="#preorder" class="btn">Preorder Yours</a>
+</section>
+
+
+<section class="section">
+  <h2>Why You'll Want It</h2>
+  <div class="cards">
+    <div class="card">Holds 2 Dice</div>
+    <div class="card">Pocket Sized</div>
+    <div class="card">Durable Build</div>
+    <div class="card">Custom Designs</div>
+  </div>
+</section>
+
+
+<section class="section">
+  <h2>How It Works</h2>
+  <p>1. Choose your design<br>2. Customize it<br>3. Always have dice on you</p>
+</section>
+
+
+<section id="preorder" class="section">
+  <h2>Preorder Now</h2>
+  <p>Be one of the first to get yours. Limited first run.</p>
+
+
+  <form action="https://formspree.io/f/yourformid" method="POST">
+    <input type="text" name="name" placeholder="Your Name" required><br>
+    <input type="email" name="email" placeholder="Email" required><br>
+    <input type="text" name="organization" placeholder="Fraternity / Group"><br>
+    <textarea name="details" placeholder="Customization or notes"></textarea><br>
+    <button class="btn" type="submit">Submit Preorder</button>
+  </form>
+</section>
+
+
+<section class="section">
+  <h2>Bulk Orders</h2>
+  <p>Perfect for fraternities, events, and tournaments.</p>
+  <a href="#preorder" class="btn">Request Bulk Order</a>
+</section>
+
+
+<section class="section">
+  <h2>FAQ</h2>
+  <p><b>What size dice?</b><br>Standard 16mm dice</p>
+  <p><b>Can I customize?</b><br>Yes — names, colors, groups</p>
+  <p><b>When will it ship?</b><br>After first production run</p>
+</section>
+
+
+<footer>
+  © 2026 DieKey
+</footer>
+
+
+</body>
+</html>
