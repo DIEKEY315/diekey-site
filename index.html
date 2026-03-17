@@ -1,167 +1,1173 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DieKey - Never Lose Your Dice</title>
-<style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #0f0f0f;
-  color: white;
-}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DieKey | Never Lose Your Dice Again</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-2: #121934;
+      --card: rgba(255,255,255,0.08);
+      --card-border: rgba(255,255,255,0.14);
+      --text: #f5f7ff;
+      --muted: #b8bfd6;
+      --accent: #7c3aed;
+      --accent-2: #22c55e;
+      --white: #ffffff;
+      --shadow: 0 20px 60px rgba(0,0,0,0.35);
+      --radius: 20px;
+      --max: 1150px;
+    }
 
 
-header {
-  display: flex;
-  justify-content: space-between;
-  padding: 20px 40px;
-}
+    * {
+      box-sizing: border-box;
+    }
 
 
-.logo {
-  font-weight: bold;
-  font-size: 20px;
-}
+    html {
+      scroll-behavior: smooth;
+    }
 
 
-.btn {
-  background: #ffffff;
-  color: black;
-  padding: 12px 20px;
-  border-radius: 6px;
-  text-decoration: none;
-  font-weight: bold;
-}
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(124,58,237,0.28), transparent 30%),
+        radial-gradient(circle at top right, rgba(34,197,94,0.15), transparent 25%),
+        linear-gradient(180deg, var(--bg), #09101d 100%);
+      line-height: 1.5;
+    }
 
 
-.hero {
-  text-align: center;
-  padding: 100px 20px;
-}
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
 
-.hero h1 {
-  font-size: 48px;
-  margin-bottom: 20px;
-}
+    img {
+      max-width: 100%;
+      display: block;
+    }
 
 
-.hero p {
-  color: #ccc;
-  max-width: 500px;
-  margin: auto;
-}
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
 
 
-.section {
-  padding: 80px 20px;
-  text-align: center;
-}
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
 
 
-.cards {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 20px;
-}
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 12px rgba(34,197,94,0.8);
+    }
 
 
-.card {
-  background: #1a1a1a;
-  padding: 20px;
-  border-radius: 10px;
-  width: 250px;
-}
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 12, 24, 0.72);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
 
 
-input, textarea {
-  width: 90%;
-  padding: 10px;
-  margin: 10px 0;
-  border-radius: 5px;
-  border: none;
-}
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 16px;
+    }
 
 
-footer {
-  text-align: center;
-  padding: 40px;
-  color: #aaa;
-}
-</style>
+    .brand {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+
+    .brand span {
+      color: #a78bfa;
+    }
+
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+
+    .nav-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #5b21b6);
+      color: white;
+      box-shadow: 0 10px 30px rgba(124,58,237,0.35);
+    }
+
+
+    .btn-secondary {
+      border-color: rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.06);
+      color: var(--white);
+    }
+
+
+    .hero {
+      padding: 64px 0 40px;
+    }
+
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+
+    .hero h1 {
+      margin: 18px 0 16px;
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 0.98;
+      letter-spacing: -2px;
+    }
+
+
+    .hero p {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 19px;
+      max-width: 640px;
+    }
+
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+
+    .hero-note {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+
+    .hero-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255,255,255,0.1), rgba(255,255,255,0.04));
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: auto -40px -60px auto;
+      width: 180px;
+      height: 180px;
+      background: rgba(124,58,237,0.22);
+      filter: blur(50px);
+      border-radius: 50%;
+    }
+
+
+    .product-mock {
+      aspect-ratio: 1 / 1;
+      border-radius: 22px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.16), rgba(255,255,255,0.05)),
+        linear-gradient(180deg, #1d2547, #121832);
+      border: 1px solid rgba(255,255,255,0.12);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+
+
+    .keychain {
+      width: 82%;
+      max-width: 310px;
+      aspect-ratio: 5 / 3.2;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #2b3568, #1a2143);
+      box-shadow: inset 0 2px 8px rgba(255,255,255,0.08), 0 18px 40px rgba(0,0,0,0.35);
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      padding: 20px 16px 20px 28px;
+    }
+
+
+    .ring-hole {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #0b1020;
+      border: 3px solid rgba(255,255,255,0.18);
+    }
+
+
+    .die {
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #f8fafc, #dbe4f0);
+      box-shadow: inset 0 -5px 10px rgba(0,0,0,0.08);
+      position: relative;
+    }
+
+
+    .pip {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #111827;
+      border-radius: 50%;
+    }
+
+
+    .d1 .p1 { top: 18px; left: 18px; }
+    .d1 .p2 { top: 18px; right: 18px; }
+    .d1 .p3 { top: 34px; left: 34px; }
+    .d1 .p4 { bottom: 18px; left: 18px; }
+    .d1 .p5 { bottom: 18px; right: 18px; }
+
+
+    .d2 .p1 { top: 18px; left: 18px; }
+    .d2 .p2 { top: 18px; right: 18px; }
+    .d2 .p3 { bottom: 18px; left: 18px; }
+    .d2 .p4 { bottom: 18px; right: 18px; }
+
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+
+    .stat {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+
+    .stat strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+
+    .section {
+      padding: 42px 0;
+    }
+
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 44px);
+      margin: 0 0 12px;
+      letter-spacing: -1px;
+    }
+
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 700px;
+      margin: 0 0 28px;
+    }
+
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+
+    .feature-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(124,58,237,0.18);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+
+    .step-number {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), #5b21b6);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+
+    .showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+
+    .showcase-card {
+      min-height: 220px;
+      position: relative;
+      overflow: hidden;
+    }
+
+
+    .showcase-bg {
+      position: absolute;
+      inset: 0;
+      opacity: 0.7;
+      background: linear-gradient(135deg, rgba(124,58,237,0.25), rgba(34,197,94,0.12));
+    }
+
+
+    .showcase-card:nth-child(2) .showcase-bg {
+      background: linear-gradient(135deg, rgba(153,27,27,0.25), rgba(245,158,11,0.16));
+    }
+
+
+    .showcase-card:nth-child(3) .showcase-bg {
+      background: linear-gradient(135deg, rgba(29,78,216,0.24), rgba(6,182,212,0.14));
+    }
+
+
+    .showcase-card:nth-child(4) .showcase-bg {
+      background: linear-gradient(135deg, rgba(22,101,52,0.24), rgba(34,197,94,0.12));
+    }
+
+
+    .showcase-content {
+      position: relative;
+      z-index: 1;
+    }
+
+
+    .showcase-tag {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.1);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+
+    .price {
+      font-size: 40px;
+      font-weight: 800;
+      margin: 10px 0;
+      letter-spacing: -1px;
+    }
+
+
+    .price small {
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+
+    .price-list {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 0;
+    }
+
+
+    .price-list li {
+      color: var(--muted);
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+
+    .highlight {
+      border: 1px solid rgba(124,58,237,0.6);
+      box-shadow: 0 18px 50px rgba(124,58,237,0.18);
+      position: relative;
+    }
+
+
+    .highlight::after {
+      content: "Most Popular";
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      border-radius: 999px;
+      background: rgba(124,58,237,0.18);
+      color: #d8c7ff;
+    }
+
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+
+    .quote {
+      font-size: 18px;
+      line-height: 1.6;
+      margin: 0 0 18px;
+    }
+
+
+    .person {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+
+    .forms {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.06);
+      color: var(--white);
+      border-radius: 12px;
+      padding: 14px 14px;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+    }
+
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #95a0be;
+    }
+
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+
+    .faq {
+      display: grid;
+      gap: 14px;
+    }
+
+
+    details {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+
+    summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+
+    details p {
+      margin: 12px 0 0;
+      color: var(--muted);
+    }
+
+
+    .footer {
+      padding: 36px 0 90px;
+      color: var(--muted);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      margin-top: 24px;
+    }
+
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+
+    .mobile-bar {
+      display: none;
+    }
+
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .grid-3,
+      .how-grid,
+      .showcase,
+      .pricing,
+      .testimonial-grid,
+      .forms {
+        grid-template-columns: 1fr;
+      }
+
+
+      .nav-links {
+        display: none;
+      }
+
+
+      .hero {
+        padding-top: 42px;
+      }
+
+
+      .hero h1 {
+        letter-spacing: -1px;
+      }
+    }
+
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(var(--max), calc(100% - 20px));
+      }
+
+
+      .nav {
+        min-height: 66px;
+      }
+
+
+      .brand {
+        font-size: 20px;
+      }
+
+
+      .hero p,
+      .section-subtitle {
+        font-size: 16px;
+      }
+
+
+      .hero-cta {
+        flex-direction: column;
+      }
+
+
+      .nav-actions .btn-secondary {
+        display: none;
+      }
+
+
+      .mini-stats {
+        grid-template-columns: 1fr;
+      }
+
+
+      .mobile-bar {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        z-index: 60;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        background: rgba(10, 15, 28, 0.92);
+        padding: 10px;
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 18px;
+        backdrop-filter: blur(10px);
+      }
+
+
+      .mobile-bar .btn {
+        min-height: 44px;
+        font-size: 14px;
+      }
+    }
+  </style>
 </head>
-
-
 <body>
 
 
-<header>
-  <div class="logo">DieKey</div>
-  <a href="#preorder" class="btn">Preorder</a>
-</header>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#">Die<span>Key</span></a>
 
 
-<section class="hero">
-  <h1>Never Lose Your Dice Again</h1>
-  <p>A compact keychain that holds two dice — built for beer die, tailgates, and college life.</p>
-  <br>
-  <a href="#preorder" class="btn">Preorder Yours</a>
-</section>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#custom">Custom Orders</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
 
 
-<section class="section">
-  <h2>Why You'll Want It</h2>
-  <div class="cards">
-    <div class="card">Holds 2 Dice</div>
-    <div class="card">Pocket Sized</div>
-    <div class="card">Durable Build</div>
-    <div class="card">Custom Designs</div>
+      <div class="nav-actions">
+        <a class="btn btn-secondary" href="#bulk-form">Bulk Orders</a>
+        <a class="btn btn-primary" href="#preorder-form">Preorder</a>
+      </div>
+    </div>
+  </header>
+
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">
+            <span class="dot"></span>
+            Now accepting preorders
+          </div>
+
+
+          <h1>Never Show Up to Beer Die Without Dice Again.</h1>
+
+
+          <p>
+            DieKey is a compact keychain that holds two standard 16mm dice.
+            Built for beer die, tailgates, tournaments, fraternities, sororities,
+            and college groups that want something fun, useful, and customizable.
+          </p>
+
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#preorder-form">Preorder Yours</a>
+            <a class="btn btn-secondary" href="#bulk-form">Request Bulk Order</a>
+          </div>
+
+
+          <div class="hero-note">
+            Built for beer die • Custom chapter orders available • First run launching soon
+          </div>
+        </div>
+
+
+        <div class="hero-card">
+          <div class="product-mock">
+            <div class="keychain">
+              <div class="ring-hole"></div>
+
+
+              <div class="die d1">
+                <span class="pip p1"></span>
+                <span class="pip p2"></span>
+                <span class="pip p3"></span>
+                <span class="pip p4"></span>
+                <span class="pip p5"></span>
+              </div>
+
+
+              <div class="die d2">
+                <span class="pip p1"></span>
+                <span class="pip p2"></span>
+                <span class="pip p3"></span>
+                <span class="pip p4"></span>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="mini-stats">
+            <div class="stat">
+              <strong>2 Dice</strong>
+              <span>Fits standard 16mm dice</span>
+            </div>
+            <div class="stat">
+              <strong>Custom</strong>
+              <span>Letters, colors, events</span>
+            </div>
+            <div class="stat">
+              <strong>Portable</strong>
+              <span>Keys, backpack, tailgate bag</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section" id="features">
+      <div class="container">
+        <h2 class="section-title">Why people will actually want this</h2>
+        <p class="section-subtitle">
+          This is not just another random keychain. It is made for a specific
+          group of people who always want dice on them and want something that
+          looks good doing it.
+        </p>
+
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="feature-icon">🎲</div>
+            <h3>Holds 2 Dice</h3>
+            <p>Made to fit two standard 16mm dice so you always have a full set ready.</p>
+          </div>
+
+
+          <div class="card">
+            <div class="feature-icon">🎒</div>
+            <h3>Easy to Carry</h3>
+            <p>Clips onto your keys, backpack, or bag so it is always with you.</p>
+          </div>
+
+
+          <div class="card">
+            <div class="feature-icon">🔥</div>
+            <h3>Built for Beer Die</h3>
+            <p>Designed around college parties, tailgates, tournaments, and game day culture.</p>
+          </div>
+
+
+          <div class="card">
+            <div class="feature-icon">🛠️</div>
+            <h3>Customizable</h3>
+            <p>Add chapter letters, school colors, event names, initials, or custom text.</p>
+          </div>
+
+
+          <div class="card">
+            <div class="feature-icon">🎁</div>
+            <h3>Perfect for Groups</h3>
+            <p>Great for rush gifts, tournament giveaways, chapter merch, and event drops.</p>
+          </div>
+
+
+          <div class="card">
+            <div class="feature-icon">⚡</div>
+            <h3>Simple but Smart</h3>
+            <p>Small, useful, conversation-starting merch people will actually keep using.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">How it works</h2>
+        <p class="section-subtitle">
+          Keep it simple. Pick a version, customize it if you want, and always have your dice on you.
+        </p>
+
+
+        <div class="how-grid">
+          <div class="card">
+            <div class="step-number">1</div>
+            <h3>Choose your style</h3>
+            <p>Pick a clean standard version or a custom version for your chapter, group, or event.</p>
+          </div>
+
+
+          <div class="card">
+            <div class="step-number">2</div>
+            <h3>Add custom details</h3>
+            <p>Choose colors, letters, event text, and the look you want for your drop.</p>
+          </div>
+
+
+          <div class="card">
+            <div class="step-number">3</div>
+            <h3>Carry it anywhere</h3>
+            <p>Attach it to your keys or backpack and never be the person without dice again.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section" id="custom">
+      <div class="container">
+        <h2 class="section-title">Made for custom drops and group orders</h2>
+        <p class="section-subtitle">
+          DieKey works best when it feels personal. These are the kinds of versions
+          you can offer on the site.
+        </p>
+
+
+        <div class="showcase">
+          <div class="card showcase-card">
+            <div class="showcase-bg"></div>
+            <div class="showcase-content">
+              <span class="showcase-tag">Fraternity Version</span>
+              <h3>Chapter Letters</h3>
+              <p>Add fraternity or sorority letters with your own color combination and event text.</p>
+            </div>
+          </div>
+
+
+          <div class="card showcase-card">
+            <div class="showcase-bg"></div>
+            <div class="showcase-content">
+              <span class="showcase-tag">School Colors</span>
+              <h3>Game Day Colors</h3>
+              <p>Create colorways inspired by campus, tailgates, and tournament weekends.</p>
+            </div>
+          </div>
+
+
+          <div class="card showcase-card">
+            <div class="showcase-bg"></div>
+            <div class="showcase-content">
+              <span class="showcase-tag">Event Merch</span>
+              <h3>Tournaments & Giveaways</h3>
+              <p>Make a custom version for beer die tournaments, philanthropy events, and formals.</p>
+            </div>
+          </div>
+
+
+          <div class="card showcase-card">
+            <div class="showcase-bg"></div>
+            <div class="showcase-content">
+              <span class="showcase-tag">Clean Standard</span>
+              <h3>Minimal Everyday Version</h3>
+              <p>A simpler version for anyone who wants the product without extra customization.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <h2 class="section-title">Preorder pricing</h2>
+        <p class="section-subtitle">
+          Use these as starter prices. You can change them any time in GitHub later.
+        </p>
+
+
+        <div class="pricing">
+          <div class="card">
+            <h3>Single Preorder</h3>
+            <div class="price">$12 <small>/ each</small></div>
+            <p>Best for individual buyers who want the first-run version.</p>
+            <ul class="price-list">
+              <li>1 DieKey</li>
+              <li>Standard design</li>
+              <li>Launch updates</li>
+              <li>Limited first run</li>
+            </ul>
+          </div>
+
+
+          <div class="card highlight">
+            <h3>Custom Preorder</h3>
+            <div class="price">$18 <small>/ each</small></div>
+            <p>For names, custom text, color choices, or a more personalized version.</p>
+            <ul class="price-list">
+              <li>Custom text or letters</li>
+              <li>Color customization</li>
+              <li>More personal look</li>
+              <li>Great for gifts</li>
+            </ul>
+          </div>
+
+
+          <div class="card">
+            <h3>Bulk Chapter Order</h3>
+            <div class="price">Custom <small>pricing</small></div>
+            <p>For fraternities, sororities, clubs, tournaments, and larger group orders.</p>
+            <ul class="price-list">
+              <li>Better per-unit pricing</li>
+              <li>Event or chapter branding</li>
+              <li>Group order support</li>
+              <li>Ideal for merch drops</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">What people would say</h2>
+        <p class="section-subtitle">
+          These are placeholder testimonials for now. Later you can replace them with real ones.
+        </p>
+
+
+        <div class="testimonial-grid">
+          <div class="card">
+            <p class="quote">“This is one of those things that is so simple but actually makes perfect sense. Everyone in our chapter would want one.”</p>
+            <div class="person">Jake M. • Chapter merch chair</div>
+          </div>
+
+
+          <div class="card">
+            <p class="quote">“Way better than showing up to a tailgate hoping someone else brought dice. This would sell fast at school.”</p>
+            <div class="person">Ryan T. • College student</div>
+          </div>
+
+
+          <div class="card">
+            <p class="quote">“If we could put our event name on it, this would be an easy giveaway or preorder item for tournaments.”</p>
+            <div class="person">Chris B. • Tournament organizer</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Preorder or request a bulk order</h2>
+        <p class="section-subtitle">
+          Replace the Formspree link before using this live. For now the forms are styled and ready.
+        </p>
+
+
+        <div class="forms">
+          <div class="card">
+            <h3 id="preorder-form">Preorder Yours</h3>
+            <p style="color: var(--muted); margin-top: 0;">
+              Reserve your spot for the first run and get launch updates.
+            </p>
+
+
+            <form action="https://formspree.io/f/yourformid" method="POST">
+              <input type="text" name="name" placeholder="Your name" required>
+              <input type="email" name="email" placeholder="Email address" required>
+              <select name="type">
+                <option value="">Choose preorder type</option>
+                <option>Single Preorder</option>
+                <option>Custom Preorder</option>
+              </select>
+              <textarea name="notes" placeholder="Any colors, text, or notes?"></textarea>
+              <button class="btn btn-primary" type="submit">Submit Preorder</button>
+            </form>
+          </div>
+
+
+          <div class="card">
+            <h3 id="bulk-form">Bulk Orders</h3>
+            <p style="color: var(--muted); margin-top: 0;">
+              Best for fraternities, sororities, tournaments, clubs, and event merch.
+            </p>
+
+
+            <form action="https://formspree.io/f/yourformid" method="POST">
+              <input type="text" name="contact_name" placeholder="Your name" required>
+              <input type="email" name="contact_email" placeholder="Email address" required>
+              <input type="text" name="organization" placeholder="Organization / chapter / event">
+              <input type="text" name="quantity" placeholder="Estimated quantity">
+              <textarea name="bulk_notes" placeholder="Tell us what you want: letters, colors, event name, etc."></textarea>
+              <button class="btn btn-secondary" type="submit">Request Bulk Order</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section" id="faq">
+      <div class="container">
+        <h2 class="section-title">FAQ</h2>
+
+
+        <div class="faq">
+          <details>
+            <summary>What size dice fit in the keychain?</summary>
+            <p>Standard 16mm dice. That is the normal size most people use.</p>
+          </details>
+
+
+          <details>
+            <summary>Can I customize it for my fraternity, sorority, or event?</summary>
+            <p>Yes. You can use custom letters, colors, names, and event text for personalized orders.</p>
+          </details>
+
+
+          <details>
+            <summary>When will preorders ship?</summary>
+            <p>You can update this answer later, but for now say they will ship after the first production run is completed.</p>
+          </details>
+
+
+          <details>
+            <summary>How do bulk orders work?</summary>
+            <p>Submit the bulk form with your quantity and design idea. Then you can follow up with pricing and a mockup.</p>
+          </details>
+
+
+          <details>
+            <summary>Can I use official college, fraternity, or beer brand logos?</summary>
+            <p>Only if you have permission or the proper license. Custom themed designs without official logos are the safer option.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand">Die<span>Key</span></div>
+        <div style="margin-top: 8px;">Built for beer die, tailgates, tournaments, and custom drops.</div>
+      </div>
+
+
+      <div style="display: flex; gap: 18px; flex-wrap: wrap;">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#preorder-form">Preorder</a>
+      </div>
+    </div>
+  </footer>
+
+
+  <div class="mobile-bar">
+    <a class="btn btn-primary" href="#preorder-form">Preorder</a>
+    <a class="btn btn-secondary" href="#bulk-form">Bulk Orders</a>
   </div>
-</section>
-
-
-<section class="section">
-  <h2>How It Works</h2>
-  <p>1. Choose your design<br>2. Customize it<br>3. Always have dice on you</p>
-</section>
-
-
-<section id="preorder" class="section">
-  <h2>Preorder Now</h2>
-  <p>Be one of the first to get yours. Limited first run.</p>
-
-
-  <form action="https://formspree.io/f/yourformid" method="POST">
-    <input type="text" name="name" placeholder="Your Name" required><br>
-    <input type="email" name="email" placeholder="Email" required><br>
-    <input type="text" name="organization" placeholder="Fraternity / Group"><br>
-    <textarea name="details" placeholder="Customization or notes"></textarea><br>
-    <button class="btn" type="submit">Submit Preorder</button>
-  </form>
-</section>
-
-
-<section class="section">
-  <h2>Bulk Orders</h2>
-  <p>Perfect for fraternities, events, and tournaments.</p>
-  <a href="#preorder" class="btn">Request Bulk Order</a>
-</section>
-
-
-<section class="section">
-  <h2>FAQ</h2>
-  <p><b>What size dice?</b><br>Standard 16mm dice</p>
-  <p><b>Can I customize?</b><br>Yes — names, colors, groups</p>
-  <p><b>When will it ship?</b><br>After first production run</p>
-</section>
-
-
-<footer>
-  © 2026 DieKey
-</footer>
 
 
 </body>
